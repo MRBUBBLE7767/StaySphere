@@ -12,8 +12,8 @@ When the cleaning is finished, the room becomes AVAILABLE again.
 * Internet the **first** time only (Maven downloads the SQLite driver)
 
 ## Run it
-**IntelliJ:** File > Open > choose this folder (the one with `pom.xml`) > wait for Maven to finish >
-open `src/main/java/com/staysphere/Main.java` > click the green Run arrow.
+**VSCode:** File > Open > choose this folder (the one with `pom.xml`) > wait for Java:Ready to finish >
+open `src/main/java/com/staysphere/Main.java` > click the Run arrow.
 
 **Terminal:**
 ```
