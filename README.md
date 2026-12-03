@@ -8,7 +8,7 @@ When the cleaning is finished, the room becomes AVAILABLE again.
 
 ## What you need
 * JDK 17 or newer (`java -version`)
-* IntelliJ IDEA (has Maven built in) **or** Maven on the command line
+* VSCode with java extension from microsoft
 * Internet the **first** time only (Maven downloads the SQLite driver)
 
 ## Run it
