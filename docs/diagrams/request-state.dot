@@ -1,0 +1,4 @@
+digraph G { rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#eaf6ee", fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10];
+start [shape=point]; start -> SUBMITTED [label="guest / manager /\ncheck-out"];
+SUBMITTED -> ASSIGNED [label="manager assigns\nstaff"]; ASSIGNED -> IN_PROGRESS [label="staff: Start"]; IN_PROGRESS -> COMPLETED [label="staff: Complete"]; end [shape=doublecircle, label="", width=0.2]; COMPLETED -> end;
+}

@@ -1,0 +1,10 @@
+digraph G { rankdir=TB; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11]; edge [fontname="Helvetica", fontsize=9];
+U [label="User (Manager / Staff / Guest)", fillcolor="#ffffff"];
+GUI [label="gui package\nLoginFrame → MainFrame → tabs (RoomPanel, FrontDeskPanel, RequestPanel)", fillcolor="#dce8f8"];
+S [label="service package\nHotelService (all hotel rules)", fillcolor="#dff1e4"];
+P [label="patterns package\nStrategy · Factory · Observer · Decorator · Command · Visitor", fillcolor="#fff3d6"];
+D [label="db package\nDatabase (Singleton, JDBC)", fillcolor="#f6e0e0"];
+F [label="data/staysphere.db (SQLite)   +   data/activity.log (text file)", shape=cylinder, fillcolor="#eeeeee"];
+M [label="model package\nUser, Room, Reservation, ServiceRequest ...", fillcolor="#ece4f7"];
+U -> GUI [label="clicks"]; GUI -> S [label="method calls"]; S -> P; S -> D [label="SQL via JDBC"]; P -> D; D -> F; S -> M [style=dashed, label="uses objects"]; GUI -> M [style=dashed]; D -> M [style=dashed];
+}

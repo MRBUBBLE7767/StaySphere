@@ -1,0 +1,11 @@
+digraph G { rankdir=LR; node [fontname="Helvetica", fontsize=10]; edge [arrowhead=none];
+subgraph cluster_a { style=invis; Guest [shape=plaintext, label="Guest"]; Manager [shape=plaintext, label="Manager"]; Staff [shape=plaintext, label="Staff\n(Housekeeping /\nMaintenance)"]; }
+subgraph cluster_s { label="StaySphere system"; fontname="Helvetica-Bold"; style=rounded;
+node [shape=ellipse, style=filled, fillcolor="#eef3fb"];
+L [label="Log in / Log out"]; N [label="Read notifications"]; SR [label="Submit service request"]; VR [label="View own requests"];
+R [label="Manage rooms\n(add, change status)"]; G [label="Register guest"]; CI [label="Check in guest"]; CO [label="Check out guest\n(bill + cleaning task)"];
+A [label="Assign staff\n(recommended)"]; P [label="Change priority / Undo"]; T [label="Start / Complete task"]; }
+Guest -> L; Guest -> SR; Guest -> VR; Guest -> N;
+Manager -> L; Manager -> R; Manager -> G; Manager -> CI; Manager -> CO; Manager -> SR; Manager -> A; Manager -> P; Manager -> N;
+Staff -> L; Staff -> T; Staff -> N;
+}

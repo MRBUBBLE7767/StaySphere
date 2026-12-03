@@ -1,0 +1,18 @@
+digraph G { rankdir=BT; node [shape=record, fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+User [label="{«abstract» User|- id : int\l- username : String\l- password : String\l- name : String\l# title : String\l|+ getRole() : Role «abstract»\l+ getWelcomeMessage() : String\l+ checkPassword(String) : boolean\l+ toString() : String\l}"];
+Guest [label="{Guest||+ getRole() : Role\l}"];
+Manager [label="{Manager|- title : String  (hides User.title)\l|+ getRole() : Role\l+ getWelcomeMessage() : String\l}"];
+Staff [label="{StaffMember|- department : Department\l- openTasks : int\l|+ getRole() : Role\l+ getWelcomeMessage() : String\l}"];
+Guest -> User [arrowhead=empty]; Manager -> User [arrowhead=empty]; Staff -> User [arrowhead=empty];
+SR [label="{«abstract» ServiceRequest|- id : int\l- type : Type  (final)\l- priority : Priority\l- status : Status\l- staffId : int\l|+ getDepartment() «abstract»\l+ accept(RequestVisitor) «abstract»\l+ compareTo(ServiceRequest) : int\l+ isOpen() : boolean\l}"];
+HK [label="{HousekeepingRequest|- turnover : boolean\l|+ getDepartment()\l+ accept(RequestVisitor)\l}"];
+MT [label="{MaintenanceRequest||+ getDepartment()\l+ accept(RequestVisitor)\l}"];
+HK -> SR [arrowhead=empty]; MT -> SR [arrowhead=empty];
+Cmp [label="{«interface»\nComparable}"]; SR -> Cmp [arrowhead=empty, style=dashed];
+Room [label="{Room|- number : String\l- type : Type\l- floor : int\l- pricePerNight : double\l- status : Status\l- amenities : ArrayList\<String\>\l|+ changeStatus(Status)\l+ clone() : Room  (shallow)\l+ deepCopy() : Room\l+ calculateBill(long) : double\l+ equals / hashCode / toString\l}"];
+Clo [label="{«interface»\nCloneable}"]; Room -> Clo [arrowhead=empty, style=dashed];
+Res [label="{Reservation|- guestId : int\l- roomId : int\l- checkIn : LocalDate\l- checkOut : LocalDate\l|+ getNights() : long\l}"];
+Res -> Guest [arrowhead=open, label="  for 1 guest"]; Res -> Room [arrowhead=open, label=" in 1 room"];
+SR -> Room [arrowhead=open, style=dashed, label=" about"];
+Ex [label="{HotelException||+ HotelException(String)\l}"]; Exc [label="Exception"]; Ex -> Exc [arrowhead=empty];
+}

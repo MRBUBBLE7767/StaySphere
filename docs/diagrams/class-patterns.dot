@@ -1,0 +1,14 @@
+digraph G { rankdir=TB; nodesep=0.3; node [shape=record, fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+GUI [label="{gui package|LoginFrame, MainFrame\lBasePanel → RoomPanel,\l FrontDeskPanel, RequestPanel\lRoomTableModel (Adapter)\lIconProxy (Proxy)\l}"];
+HS [label="{HotelService|- observers : ArrayList\<RequestObserver\>\l- undoStack : LinkedList\<Command\>\l- currentUser : User\l|+ login(..)  + checkIn(..)  + checkOut(..)\l+ submitRequest(..)  + assign(..)\l+ updateMyTask(..)  + run(Command)  + undoLast()\l}"];
+DB [label="{Database  «Singleton»|- instance : Database  (static)\l- conn : Connection\l|+ getInstance() : Database\l+ open(folder)  (reads schema.sql)\l+ synchronized find.. / insert.. / update..\l}"];
+GUI -> HS [label="calls"]; HS -> DB [label="calls"];
+PS [label="{«interface» PriorityStrategy|+ decide(ServiceRequest) : Priority\l+ choose(ServiceRequest) «static»\l|SafetyFirst  |  GuestComfort\l}"];
+RF [label="{RequestFactory|+ create(type, ...) «static»\l}"];
+RO [label="{«interface» RequestObserver|+ requestCreated(r)\l+ statusChanged(r)\l|NotificationObserver\l}"];
+NS [label="{«interface» NotificationSender|+ send(userId, message)\l|DatabaseSender\lLogFileDecorator (wraps a sender)\l}"];
+CM [label="{«interface» Command|+ execute()  + undo()\l|ChangePriority\l}"];
+RV [label="{«interface» RequestVisitor|+ visit(HousekeepingRequest)\l+ visit(MaintenanceRequest)\l|OpenWorkCounter\l}"];
+HS -> PS [label="Strategy"]; HS -> RF [label="Factory"]; HS -> RO [label="notifies (Observer)"]; HS -> NS [label="sends"]; HS -> CM [label="runs / undoes"];
+RO -> NS [label="uses"]; NS -> DB [label="saves"]; GUI -> RV [label="Visitor"]; DB -> RF [label="builds rows"];
+}
